@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}서비스 B{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>보안 인증 정보 서비스</h1>
+  <p>Keycloak SSO로 로그인하고 사용자 정보 및 JWT의 디지털 서명 검증 결과를 확인합니다.</p>
+  {% if user %}
+    <p>로그인 사용자: <strong>{{ user.get('preferred_username', user.get('sub')) }}</strong></p>
+    <a href="{{ url_for('dashboard') }}">인증 정보 확인</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Keycloak으로 로그인</a>
+  {% endif %}
+</div>
+<div class="card"><h3>검증 기능</h3><ul><li>OIDC 사용자 정보 조회</li><li>Keycloak JWKS 공개키 조회</li><li>RS256 ID Token 서명 및 필수 클레임 검증</li></ul></div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{
+  "realm": "sso-project",
+  "enabled": true,
+  "displayName": "SSO Project",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "clients": [
+    {
+      "clientId": "service-a",
+      "name": "Service A - Encrypted File Storage",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "service-a-secret-change-me",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:5001/callback"],
+      "webOrigins": ["http://localhost:5001"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:5001/*"
+      },
+      "defaultClientScopes": ["profile", "email", "roles", "web-origins"]
+    },
+    {
+      "clientId": "service-b",
+      "name": "Service B - JWT Verification",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "service-b-secret-change-me",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:5002/callback"],
+      "webOrigins": ["http://localhost:5002"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:5002/*"
+      },
+      "defaultClientScopes": ["profile", "email", "roles", "web-origins"]
+    }
+  ],
+  "users": [
+    {
+      "username": "demo",
+      "enabled": true,
+      "email": "demo@example.local",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo123!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-sso-project"]
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "default-roles-sso-project",
+        "description": "Default role for the SSO project realm"
+      }
+    ]
+  }
+}

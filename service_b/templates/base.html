@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}서비스 B{% endblock %}</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f4f6fb;color:#182235;margin:0}
+    header{background:#182b49;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+    main{max-width:900px;margin:36px auto;padding:0 20px}
+    .card{background:white;border:1px solid #e2e7ef;border-radius:12px;padding:22px;margin:16px 0;box-shadow:0 3px 12px #182b490d}
+    a,button{background:#2859a8;color:white;border:0;border-radius:7px;padding:10px 15px;text-decoration:none;cursor:pointer}
+    button{font-size:14px}.secondary{background:#65748b}
+    table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid #e6eaf0;vertical-align:top}
+    code{overflow-wrap:anywhere}.ok{color:#168348;font-weight:bold}.bad{color:#bd3434;font-weight:bold}
+    .muted{color:#68768b}
+  </style>
+</head>
+<body>
+<header><strong>서비스 B · 보안 인증 정보</strong>
+  {% if user %}<form method="post" action="{{ url_for('logout') }}"><button class="secondary">로그아웃</button></form>{% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

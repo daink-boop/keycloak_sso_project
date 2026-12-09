@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\common",
+    "\\keycloak",
+    "\\service_a",
+    "\\service_b"
+  ],
+  "SelectedNode": "\\requirements.txt",
+  "PreviewInSolutionExplorer": false
+}

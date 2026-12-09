@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}서비스 A{% endblock %}</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f4f6fb;color:#182235;margin:0}
+    header{background:#182b49;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+    main{max-width:900px;margin:36px auto;padding:0 20px}
+    .card{background:white;border:1px solid #e2e7ef;border-radius:12px;padding:22px;margin:16px 0;box-shadow:0 3px 12px #182b490d}
+    a,button{background:#2859a8;color:white;border:0;border-radius:7px;padding:10px 15px;text-decoration:none;cursor:pointer}
+    button{font-size:14px} .secondary{background:#65748b}
+    input{padding:10px;border:1px solid #cbd3df;border-radius:6px}
+    table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid #e6eaf0}
+    .msg{padding:10px;border-radius:7px;background:#e8f6ed;margin:8px 0}.error{background:#fdecec}
+    small,.muted{color:#68768b}
+  </style>
+</head>
+<body>
+<header><strong>서비스 A · 암호화 파일 보관소</strong>
+  {% if user %}<form method="post" action="{{ url_for('logout') }}"><button class="secondary">로그아웃</button></form>{% endif %}
+</header>
+<main>
+  {% for category,message in get_flashed_messages(with_categories=true) %}
+    <div class="msg {{ 'error' if category == 'error' else '' }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

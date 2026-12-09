@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}인증 정보{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>인증 정보 대시보드</h1>
+  <p>안녕하세요, <strong>{{ user.get('preferred_username', '사용자') }}</strong>님.</p>
+  <p class="muted">이 화면은 서비스 B에서 독립적으로 인증된 세션을 보여줍니다.</p>
+</div>
+<div class="card">
+  <h2>사용자 정보</h2>
+  <table>
+    {% for key,value in claims.items() %}
+      <tr><th>{{ key }}</th><td>{{ value or '제공되지 않음' }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>JWT 디지털 서명 검증</h2>
+  <p class="{{ 'ok' if verification.ok else 'bad' }}">{{ verification.message }}</p>
+  {% if verification.ok %}
+  <table>
+    <tr><th>알고리즘</th><td>{{ verification.algorithm }}</td></tr>
+    <tr><th>발급자 (iss)</th><td><code>{{ verification.issuer }}</code></td></tr>
+    <tr><th>대상 (aud)</th><td>{{ verification.audience }}</td></tr>
+    <tr><th>만료 시각 (exp)</th><td>{{ verification.expires }}</td></tr>
+    <tr><th>사용자 식별자 (sub)</th><td><code>{{ verification.subject }}</code></td></tr>
+  </table>
+  {% endif %}
+  <p class="muted">검증 대상은 ID Token입니다. 원문 토큰이나 비밀키는 화면에 표시하지 않습니다.</p>
+</div>
+<div class="card">
+  <h2>토큰 메타데이터</h2>
+  <p>Token type: {{ token_type or '확인 불가' }}</p>
+  <p>Expires in: {{ expires_in if expires_in is not none else '확인 불가' }} seconds (발급 시점 기준)</p>
+</div>
+{% endblock %}

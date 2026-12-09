@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}내 파일 보관함{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>내 파일 보관함</h1>
+  <p>안녕하세요, <strong>{{ user.get('preferred_username', '사용자') }}</strong>님.</p>
+  <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">암호화하여 업로드</button>
+  </form>
+  <p class="muted">최대 파일 크기: 10 MiB. 파일은 서버 디스크에 암호문으로 저장됩니다.</p>
+</div>
+<div class="card">
+  <h2>저장된 파일</h2>
+  {% if records %}
+  <table><thead><tr><th>파일명</th><th>크기</th><th>업로드 시간</th><th>작업</th></tr></thead><tbody>
+  {% for item in records %}
+    <tr><td>{{ item.filename }}</td><td>{{ item.size }} bytes</td><td>{{ item.uploaded_at }}</td><td><a href="{{ url_for('download', file_id=item.id) }}">복호화 다운로드</a></td></tr>
+  {% endfor %}
+  </tbody></table>
+  {% else %}<p class="muted">아직 업로드한 파일이 없습니다.</p>{% endif %}
+</div>
+<div class="card">
+  <h3>암호화 정보</h3>
+  <p>AES-256-GCM · 12바이트 난수 nonce · SHA-256 해시</p>
+  <p class="muted">암호화 키는 환경변수에서 읽으며 파일과 함께 저장하지 않습니다.</p>
+</div>
+{% endblock %}
